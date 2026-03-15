@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen py-10 px-4">
+    <header class="text-center mb-8">
+      <h1 class="text-4xl font-bold text-indigo-600">Expense Tracker 💸</h1>
+      <p class="text-gray-500 mt-1">Track your daily spending! Spend Wisely!</p>
+    </header>
+
+    <!-- main container -->
+    <main class="max-w-xl mx-auto space-y-6">
+      <section id="form-section" class="bg-white rounded-2xl shadow p-6 space-y-4">
+        <h2 class="text-xl font-semibold text-gray-700">Add new Expense.</h2>
+
+        <!--Input for decribing what the money was sppent on  -->
+        <input
+          type="text"
+          name="description"
+          id="description"
+          placeholder="What did you spend money on?"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+        />
+
+        <!-- Input for the excat ammount spent -->
+        <input
+          type="number"
+          name="amount"
+          id="amount"
+          placeholder="How much did you spend?"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+        />
+
+        <!-- Category dropdown list -->
+        <select name="category" id="category" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+          <option value="">--Select Category--</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Health">Health</option>
+          <option value="Savings">Savings</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <!-- Add Expense Button -->
+        <button id="add-btn" class="w-full bg-indigo-600 text-white font-semibold py-2 rounded-lg hover:bg-indigo-700 transition">Add Expense</button>
+
+        <!-- Filter list by category -->
+        <section id="filter-section" class="bg-white rounded-2xl shadow p-4 flex items-center gap-4">
+          <label for="filter" class="text-gray-600 font-medium">Filter by Category:</label>
+          <select name="filter" id="filter" class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-400">
+            <option value="All">All</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Health">Health</option>
+            <option value="Savings">Savings</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <!-- Expense List -->
+          <section id="list-section" class="bg-white rounded-2xl shadow p-6">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">My Expenses</h2>
+            <ul id="expense-list" class="space-y-3">
+              <!-- Expenses will appear here -->
+            </ul>
+
+            <!-- Total Amount Expense Section -->
+            <section id="total-section" class="bg-indigo-600 rounded-2xl shadow p-6 text-white text-center">
+              <h2>Total: <span id="total-amount">KSH 0</span></h2>
+            </section>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
